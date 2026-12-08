@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zano-ionic-swap-simulator"
+version = "0.1.0"
+description = "Pre-trade simulator for Zano Trade (Ionic Swaps): fill-walk, effective price and price impact from the public standing-offer book. Read-only, no wallet."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+swap-sim = "zano_ionic_swap_simulator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

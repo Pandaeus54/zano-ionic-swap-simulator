@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Zano Ionic Swap Simulator - pair 643</title>
+<style>
+body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; }
+table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid #999; padding: 4px 8px; text-align: left; }
+pre { background: #f4f4f4; padding: 1em; white-space: pre-wrap; }
+.warn { color: #8a0000; }
+</style>
+</head>
+<body>
+<h1>Zano Ionic Swap Simulator</h1>
+<p>Simulasi pre-trade untuk Zano Trade (Ionic Swaps): berapa sebenarnya
+biaya satu swap sebelum wallet dihubungkan. Read-only, tanpa wallet,
+tanpa eksekusi.</p>
+<p>Pair 643 (fusd/zano). First asset: 86143388bd056a8f0bab669f78f14873fac8e2dd8d57898cdb725a2d5e2e4f8f.
+Second asset: d6329b5b1f7c0805b5c345f4957554002a2f557845f64d7645dae0e051a6498a.</p>
+<p>Last rate pair: 0.413545759737 zano/fusd (last-trade, basi sejak
+2026-12-08T06:35:21.321Z). Status buku: CROSSED: best bid 0.600000 di atas best ask 0.267900 (spread -76.53%). Buku: 6 ask
+(depth 1569.3959 fusd) | 36 bid (depth 577.6002
+fusd). Offer instant: 0 ask, 0 bid.
+Offer tertua: 411.6 jam.</p>
+<p>Quote diambil: 2026-12-08T06:40:13.677370+00:00 UTC / 2026-12-08T13:40:13.677370+07:00 WIB. Sumber:
+https://api.trade.zano.org/api/orders/get-page dan
+/api/dex/get-pair.</p>
+
+<h2>Simulasikan sendiri</h2>
+<p><label>Jumlah (fusd): <input id="amount" type="number" value="100" min="0" step="any"></label>
+<label>Sisi: <select id="side"><option value="buy">Beli fusd</option>
+<option value="sell">Jual fusd</option></select></label>
+<button onclick="simulate()">Simulasikan</button></p>
+<pre id="result">Isi jumlah lalu tekan Simulasikan. Perhitungan memakai buku di atas
+(data saat laporan ini dibuat) dan berjalan sepenuhnya di browser.</pre>
+
+<h2>Demo dari buku live</h2>
+<h3>BELI 100 FUSD</h3><table><tr><th>Order</th><th>Jumlah (fusd)</th><th>Harga (zano/fusd)</th><th>Umur</th><th>Jenis</th><th>Maker</th></tr><tr><td>#3679918</td><td>1.000000</td><td>0.27</td><td>141.9 jam (basi)</td><td>manual</td><td>decryptr</td></tr>
+<tr><td>#3681194</td><td>69.155200</td><td>0.391731747398</td><td>42.3 jam (basi)</td><td>manual</td><td>marketmaker777</td></tr>
+<tr><td>#3680734</td><td>0.010000</td><td>0.397</td><td>85.1 jam (basi)</td><td>manual</td><td>onuryrtc</td></tr>
+<tr><td>#3681164</td><td>29.834800</td><td>0.4762</td><td>48.0 jam (basi)</td><td>manual</td><td>levifeldman</td></tr></table><p>Dilewati #3679508 @ 0.2679: take 100.000000 di bawah min_per_apply_amount 250.000000</p><p>Total biaya: <b>41.571589 zano</b> | harga efektif: <b>0.415716 zano/fusd</b> | price impact vs best ask: <b>+55.18%</b> | vs last rate: <b>+0.52%</b> | depth share: <b>6.37%</b></p>
+<h3>JUAL 100 FUSD</h3><table><tr><th>Order</th><th>Jumlah (fusd)</th><th>Harga (zano/fusd)</th><th>Umur</th><th>Jenis</th><th>Maker</th></tr><tr><td>#3681205</td><td>0.100000</td><td>0.6</td><td>21.2 jam (segar)</td><td>manual</td><td>phucnguyen</td></tr>
+<tr><td>#3681216</td><td>0.001000</td><td>0.52</td><td>11.3 jam (segar)</td><td>manual</td><td>sneba0</td></tr>
+<tr><td>#3681215</td><td>0.001000</td><td>0.51</td><td>11.4 jam (segar)</td><td>manual</td><td>sneba0</td></tr>
+<tr><td>#3681204</td><td>1.000000</td><td>0.5</td><td>21.4 jam (segar)</td><td>manual</td><td>phucnguyen</td></tr>
+<tr><td>#3681218</td><td>0.500000</td><td>0.5</td><td>4.3 jam (segar)</td><td>manual</td><td>top1vn</td></tr>
+<tr><td>#3681144</td><td>1.000000</td><td>0.5</td><td>50.1 jam (basi)</td><td>manual</td><td>olexalias1988</td></tr>
+<tr><td>#3681197</td><td>0.001000</td><td>0.41046150605</td><td>36.6 jam (basi)</td><td>manual</td><td>kishanchiku</td></tr>
+<tr><td>#3681060</td><td>0.001000</td><td>0.41046150605</td><td>60.0 jam (basi)</td><td>manual</td><td>biricoinmidedi</td></tr>
+<tr><td>#3681206</td><td>0.010000</td><td>0.397</td><td>19.4 jam (segar)</td><td>manual</td><td>quiz2earn</td></tr>
+<tr><td>#3681028</td><td>0.010000</td><td>0.397</td><td>62.5 jam (basi)</td><td>manual</td><td>digdeepeth</td></tr>
+<tr><td>#3681214</td><td>0.010000</td><td>0.397</td><td>11.4 jam (segar)</td><td>manual</td><td>sneba0</td></tr>
+<tr><td>#3680595</td><td>0.020000</td><td>0.39</td><td>95.9 jam (basi)</td><td>manual</td><td>joinbitcoindao</td></tr>
+<tr><td>#3681193</td><td>53.275100</td><td>0.383974683092</td><td>42.3 jam (basi)</td><td>manual</td><td>marketmaker777</td></tr>
+<tr><td>#3680028</td><td>0.110000</td><td>0.3440486</td><td>131.8 jam (basi)</td><td>manual</td><td>mahrusfelles</td></tr>
+<tr><td>#3680166</td><td>0.110000</td><td>0.3440486</td><td>114.7 jam (basi)</td><td>manual</td><td>jessxbt</td></tr>
+<tr><td>#3680167</td><td>0.100000</td><td>0.33593643</td><td>114.7 jam (basi)</td><td>manual</td><td>jessxbt</td></tr>
+<tr><td>#3680377</td><td>0.100000</td><td>0.33593643</td><td>106.9 jam (basi)</td><td>manual</td><td>waled2006</td></tr>
+<tr><td>#3679907</td><td>0.100000</td><td>0.33593643</td><td>142.6 jam (basi)</td><td>manual</td><td>maximiliamid</td></tr>
+<tr><td>#3680765</td><td>0.010000</td><td>0.3</td><td>84.0 jam (basi)</td><td>manual</td><td>ahmadnabilmaulana</td></tr>
+<tr><td>#3680945</td><td>0.010000</td><td>0.3</td><td>68.1 jam (basi)</td><td>manual</td><td>luiieth</td></tr>
+<tr><td>#3680178</td><td>1.000000</td><td>0.27</td><td>114.1 jam (basi)</td><td>manual</td><td>loseyialf</td></tr>
+<tr><td>#3680049</td><td>1.000000</td><td>0.27</td><td>124.8 jam (basi)</td><td>manual</td><td>loseyialf</td></tr>
+<tr><td>#3680032</td><td>1.000000</td><td>0.27</td><td>130.3 jam (basi)</td><td>manual</td><td>perkele</td></tr>
+<tr><td>#3680031</td><td>1.000000</td><td>0.27</td><td>131.4 jam (basi)</td><td>manual</td><td>hasrudii</td></tr>
+<tr><td>#3680001</td><td>0.010000</td><td>0.27</td><td>133.2 jam (basi)</td><td>manual</td><td>agay12</td></tr>
+<tr><td>#3680617</td><td>0.010000</td><td>0.27</td><td>93.4 jam (basi)</td><td>manual</td><td>kmlgzl</td></tr>
+<tr><td>#3681195</td><td>1.000000</td><td>0.27</td><td>42.3 jam (basi)</td><td>manual</td><td>acpehsan</td></tr>
+<tr><td>#3680991</td><td>1.000000</td><td>0.2679</td><td>64.2 jam (basi)</td><td>manual</td><td>romulus</td></tr>
+<tr><td>#3680758</td><td>0.010000</td><td>0.2679</td><td>84.1 jam (basi)</td><td>manual</td><td>ahmadnabilmaulana</td></tr>
+<tr><td>#3679867</td><td>37.500900</td><td>0.2679</td><td>206.0 jam (sangat basi)</td><td>manual</td><td>pokemon12305</td></tr></table><p>Total diterima: <b>33.642792 zano</b> | harga efektif: <b>0.336428 zano/fusd</b> | price impact vs best bid: <b>-43.93%</b> | vs last rate: <b>-18.65%</b> | depth share: <b>17.31%</b></p>
+<h3>BELI 300 FUSD</h3><table><tr><th>Order</th><th>Jumlah (fusd)</th><th>Harga (zano/fusd)</th><th>Umur</th><th>Jenis</th><th>Maker</th></tr><tr><td>#3679508</td><td>250.000000</td><td>0.2679</td><td>411.5 jam (sangat basi)</td><td>manual</td><td>marcel</td></tr>
+<tr><td>#3679918</td><td>1.000000</td><td>0.27</td><td>141.9 jam (basi)</td><td>manual</td><td>decryptr</td></tr>
+<tr><td>#3681194</td><td>49.000000</td><td>0.391731747398</td><td>42.3 jam (basi)</td><td>manual</td><td>marketmaker777</td></tr></table><p>Total biaya: <b>86.439856 zano</b> | harga efektif: <b>0.288133 zano/fusd</b> | price impact vs best ask: <b>+7.55%</b> | vs last rate: <b>-30.33%</b> | depth share: <b>19.12%</b></p>
+
+<h2>Ladder asks (jual fusd, termurah dulu)</h2>
+<table><tr><th>Order</th><th>Harga (zano/fusd)</th>
+<th>Sisa (fusd)</th><th>Min apply</th><th>Maker</th>
+<th>Umur</th><th>Jenis</th></tr>
+<tr><td>#3679508</td><td>0.2679</td><td>250</td><td>250</td><td>marcel</td><td>411.5 jam (sangat basi)</td><td>manual</td></tr>
+<tr><td>#3679918</td><td>0.27</td><td>1</td><td>-</td><td>decryptr</td><td>141.9 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681194</td><td>0.391731747398</td><td>69.1552</td><td>-</td><td>marketmaker777</td><td>42.3 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680734</td><td>0.397</td><td>0.01</td><td>-</td><td>onuryrtc</td><td>85.1 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681164</td><td>0.4762</td><td>1248.2307</td><td>-</td><td>levifeldman</td><td>48.0 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680796</td><td>0.5</td><td>1</td><td>-</td><td>zanochain</td><td>81.9 jam (basi)</td><td>manual</td></tr></table>
+
+<h2>Ladder bids (beli fusd, termahal dulu)</h2>
+<table><tr><th>Order</th><th>Harga (zano/fusd)</th>
+<th>Sisa (fusd)</th><th>Min apply</th><th>Maker</th>
+<th>Umur</th><th>Jenis</th></tr>
+<tr><td>#3681205</td><td>0.6</td><td>0.1</td><td>-</td><td>phucnguyen</td><td>21.2 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3681216</td><td>0.52</td><td>0.001</td><td>-</td><td>sneba0</td><td>11.3 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3681215</td><td>0.51</td><td>0.001</td><td>-</td><td>sneba0</td><td>11.4 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3681204</td><td>0.5</td><td>1</td><td>-</td><td>phucnguyen</td><td>21.4 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3681218</td><td>0.5</td><td>0.5</td><td>-</td><td>top1vn</td><td>4.3 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3681144</td><td>0.5</td><td>1</td><td>-</td><td>olexalias1988</td><td>50.1 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681197</td><td>0.41046150605</td><td>0.001</td><td>-</td><td>kishanchiku</td><td>36.6 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681060</td><td>0.41046150605</td><td>0.001</td><td>-</td><td>biricoinmidedi</td><td>60.0 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681206</td><td>0.397</td><td>0.01</td><td>-</td><td>quiz2earn</td><td>19.4 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3681028</td><td>0.397</td><td>0.01</td><td>-</td><td>digdeepeth</td><td>62.5 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681214</td><td>0.397</td><td>0.01</td><td>-</td><td>sneba0</td><td>11.4 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3680595</td><td>0.39</td><td>0.02</td><td>-</td><td>joinbitcoindao</td><td>95.9 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681193</td><td>0.383974683092</td><td>53.2751</td><td>-</td><td>marketmaker777</td><td>42.3 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680028</td><td>0.3440486</td><td>0.11</td><td>-</td><td>mahrusfelles</td><td>131.8 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680166</td><td>0.3440486</td><td>0.11</td><td>-</td><td>jessxbt</td><td>114.7 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680167</td><td>0.33593643</td><td>0.1</td><td>-</td><td>jessxbt</td><td>114.7 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680377</td><td>0.33593643</td><td>0.1</td><td>-</td><td>waled2006</td><td>106.9 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3679907</td><td>0.33593643</td><td>0.1</td><td>-</td><td>maximiliamid</td><td>142.6 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680765</td><td>0.3</td><td>0.01</td><td>-</td><td>ahmadnabilmaulana</td><td>84.0 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680945</td><td>0.3</td><td>0.01</td><td>-</td><td>luiieth</td><td>68.1 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680178</td><td>0.27</td><td>1</td><td>-</td><td>loseyialf</td><td>114.1 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680049</td><td>0.27</td><td>1</td><td>-</td><td>loseyialf</td><td>124.8 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680032</td><td>0.27</td><td>1</td><td>-</td><td>perkele</td><td>130.3 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680031</td><td>0.27</td><td>1</td><td>-</td><td>hasrudii</td><td>131.4 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680001</td><td>0.27</td><td>0.01</td><td>0.01</td><td>agay12</td><td>133.2 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680617</td><td>0.27</td><td>0.01</td><td>-</td><td>kmlgzl</td><td>93.4 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681195</td><td>0.27</td><td>1</td><td>-</td><td>acpehsan</td><td>42.3 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680991</td><td>0.2679</td><td>1</td><td>-</td><td>romulus</td><td>64.2 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680758</td><td>0.2679</td><td>0.01</td><td>-</td><td>ahmadnabilmaulana</td><td>84.1 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3679867</td><td>0.2679</td><td>250</td><td>-</td><td>pokemon12305</td><td>206.0 jam (sangat basi)</td><td>manual</td></tr>
+<tr><td>#3679507</td><td>0.2423</td><td>250</td><td>250</td><td>marcel</td><td>411.6 jam (sangat basi)</td><td>manual</td></tr>
+<tr><td>#3681159</td><td>0.02</td><td>0.001</td><td>-</td><td>vega71</td><td>48.2 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3680980</td><td>0.01</td><td>0.1</td><td>-</td><td>chanhdayhue</td><td>65.1 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681107</td><td>0.001</td><td>10</td><td>-</td><td>cryptobug</td><td>56.6 jam (basi)</td><td>manual</td></tr>
+<tr><td>#3681213</td><td>0.001</td><td>0.0001</td><td>-</td><td>sneba0</td><td>11.4 jam (segar)</td><td>manual</td></tr>
+<tr><td>#3681212</td><td>0.001</td><td>5</td><td>-</td><td>sneba0</td><td>11.4 jam (segar)</td><td>manual</td></tr></table>
+
+<h2>Cara membaca buku Trade</h2>
+<ul>
+<li><b>Crossed book:</b> best bid bisa berdiri DI ATAS best ask. Ini bukan
+bug: eksekusi butuh maker dan taker sama-sama apply, jadi order yang
+bersilangan tetap berdiri. Jangan hitung spread negatif sebagai spread
+biasa.</li>
+<li><b>Min per apply:</b> sebagian offer punya jumlah minimum per apply.
+Bila sisa yang kamu ambil di bawah minimum itu, offer dilewati. Inilah
+yang membuat best ask jadi fatamorgana pada ukuran kecil.</li>
+<li><b>Instant vs manual:</b> offer instant punya counterparty otomatis
+yang apply dengan segera. Offer manual butuh maker online dan apply;
+bisa tidak pernah terjadi.</li>
+<li><b>Staleness:</b> offer Trade tidak punya tanggal kedaluwarsa. Yang
+ada hanya umur: segar di bawah 24 jam, basi di atas 24 jam, sangat basi
+di atas 7 hari. Buku Trade berubah dalam hitungan hari, bukan menit.</li>
+<li><b>Mutual-apply:</b> quote simulator adalah simulasi terhadap
+standing offer, BUKAN jaminan fill. Quote indikatif. Eksekusi butuh maker apply juga; tidak ada jaminan fill. Offer bisa berubah atau hilang sebelum kamu apply.</li>
+<li><b>Fee:</b> Network fee flat 0,01 ZANO per transaksi ionic swap (dibakar). Tidak ada fee Trade yang ditemukan di sumber publik (docs/API/UI Trade, 8 Des 2026).</li>
+<li><b>Privasi:</b> laporan ini hanya menampilkan alias maker, bukan
+alamat wallet.</li>
+</ul>
+<p><i>Dibuat oleh Zano Ionic Swap Simulator v0.1.0. Data dari API publik
+Zano Trade, tanpa wallet dan tanpa sign-in.</i></p>
+<script>
+var BOOK = {"pair_id": 643, "pair_name": "fusd/zano", "first": "fusd", "second": "zano", "rate": 0.413545759737, "asks": [{"id": 3679508, "type": "sell", "price": "0.2679", "left": "250", "min_apply": "250", "alias": "marcel", "created": "2026-11-21T03:07:43.186Z", "isInstant": false}, {"id": 3679918, "type": "sell", "price": "0.27", "left": "1", "min_apply": null, "alias": "decryptr", "created": "2026-12-02T08:46:35.279Z", "isInstant": false}, {"id": 3681194, "type": "sell", "price": "0.391731747398", "left": "69.1552", "min_apply": null, "alias": "marketmaker777", "created": "2026-12-06T12:22:52.757Z", "isInstant": false}, {"id": 3680734, "type": "sell", "price": "0.397", "left": "0.01", "min_apply": null, "alias": "onuryrtc", "created": "2026-12-04T17:34:36.609Z", "isInstant": false}, {"id": 3681164, "type": "sell", "price": "0.4762", "left": "1248.2307", "min_apply": null, "alias": "levifeldman", "created": "2026-12-06T06:40:50.016Z", "isInstant": false}, {"id": 3680796, "type": "sell", "price": "0.5", "left": "1", "min_apply": null, "alias": "zanochain", "created": "2026-12-04T20:44:56.348Z", "isInstant": false}], "bids": [{"id": 3681205, "type": "buy", "price": "0.6", "left": "0.1", "min_apply": null, "alias": "phucnguyen", "created": "2026-12-07T09:30:38.205Z", "isInstant": false}, {"id": 3681216, "type": "buy", "price": "0.52", "left": "0.001", "min_apply": null, "alias": "sneba0", "created": "2026-12-07T19:20:14.011Z", "isInstant": false}, {"id": 3681215, "type": "buy", "price": "0.51", "left": "0.001", "min_apply": null, "alias": "sneba0", "created": "2026-12-07T19:17:46.322Z", "isInstant": false}, {"id": 3681204, "type": "buy", "price": "0.5", "left": "1", "min_apply": null, "alias": "phucnguyen", "created": "2026-12-07T09:15:30.207Z", "isInstant": false}, {"id": 3681218, "type": "buy", "price": "0.5", "left": "0.5", "min_apply": null, "alias": "top1vn", "created": "2026-12-08T02:21:02.647Z", "isInstant": false}, {"id": 3681144, "type": "buy", "price": "0.5", "left": "1", "min_apply": null, "alias": "olexalias1988", "created": "2026-12-06T04:32:27.262Z", "isInstant": false}, {"id": 3681197, "type": "buy", "price": "0.41046150605", "left": "0.001", "min_apply": null, "alias": "kishanchiku", "created": "2026-12-06T18:05:28.766Z", "isInstant": false}, {"id": 3681060, "type": "buy", "price": "0.41046150605", "left": "0.001", "min_apply": null, "alias": "biricoinmidedi", "created": "2026-12-05T18:40:33.029Z", "isInstant": false}, {"id": 3681206, "type": "buy", "price": "0.397", "left": "0.01", "min_apply": null, "alias": "quiz2earn", "created": "2026-12-07T11:17:36.538Z", "isInstant": false}, {"id": 3681028, "type": "buy", "price": "0.397", "left": "0.01", "min_apply": null, "alias": "digdeepeth", "created": "2026-12-05T16:08:49.597Z", "isInstant": false}, {"id": 3681214, "type": "buy", "price": "0.397", "left": "0.01", "min_apply": null, "alias": "sneba0", "created": "2026-12-07T19:16:59.581Z", "isInstant": false}, {"id": 3680595, "type": "buy", "price": "0.39", "left": "0.02", "min_apply": null, "alias": "joinbitcoindao", "created": "2026-12-04T06:44:05.030Z", "isInstant": false}, {"id": 3681193, "type": "buy", "price": "0.383974683092", "left": "53.2751", "min_apply": null, "alias": "marketmaker777", "created": "2026-12-06T12:22:52.566Z", "isInstant": false}, {"id": 3680028, "type": "buy", "price": "0.3440486", "left": "0.11", "min_apply": null, "alias": "mahrusfelles", "created": "2026-12-02T18:53:12.865Z", "isInstant": false}, {"id": 3680166, "type": "buy", "price": "0.3440486", "left": "0.11", "min_apply": null, "alias": "jessxbt", "created": "2026-12-03T11:59:51.115Z", "isInstant": false}, {"id": 3680167, "type": "buy", "price": "0.33593643", "left": "0.1", "min_apply": null, "alias": "jessxbt", "created": "2026-12-03T12:00:47.544Z", "isInstant": false}, {"id": 3680377, "type": "buy", "price": "0.33593643", "left": "0.1", "min_apply": null, "alias": "waled2006", "created": "2026-12-03T19:44:04.884Z", "isInstant": false}, {"id": 3679907, "type": "buy", "price": "0.33593643", "left": "0.1", "min_apply": null, "alias": "maximiliamid", "created": "2026-12-02T08:02:08.068Z", "isInstant": false}, {"id": 3680765, "type": "buy", "price": "0.3", "left": "0.01", "min_apply": null, "alias": "ahmadnabilmaulana", "created": "2026-12-04T18:37:23.600Z", "isInstant": false}, {"id": 3680945, "type": "buy", "price": "0.3", "left": "0.01", "min_apply": null, "alias": "luiieth", "created": "2026-12-05T10:32:07.720Z", "isInstant": false}, {"id": 3680178, "type": "buy", "price": "0.27", "left": "1", "min_apply": null, "alias": "loseyialf", "created": "2026-12-03T12:31:58.519Z", "isInstant": false}, {"id": 3680049, "type": "buy", "price": "0.27", "left": "1", "min_apply": null, "alias": "loseyialf", "created": "2026-12-03T01:49:22.011Z", "isInstant": false}, {"id": 3680032, "type": "buy", "price": "0.27", "left": "1", "min_apply": null, "alias": "perkele", "created": "2026-12-02T20:22:47.265Z", "isInstant": false}, {"id": 3680031, "type": "buy", "price": "0.27", "left": "1", "min_apply": null, "alias": "hasrudii", "created": "2026-12-02T19:18:52.769Z", "isInstant": false}, {"id": 3680001, "type": "buy", "price": "0.27", "left": "0.01", "min_apply": "0.01", "alias": "agay12", "created": "2026-12-02T17:29:17.829Z", "isInstant": false}, {"id": 3680617, "type": "buy", "price": "0.27", "left": "0.01", "min_apply": null, "alias": "kmlgzl", "created": "2026-12-04T09:14:59.850Z", "isInstant": false}, {"id": 3681195, "type": "buy", "price": "0.27", "left": "1", "min_apply": null, "alias": "acpehsan", "created": "2026-12-06T12:23:07.088Z", "isInstant": false}, {"id": 3680991, "type": "buy", "price": "0.2679", "left": "1", "min_apply": null, "alias": "romulus", "created": "2026-12-05T14:27:39.887Z", "isInstant": false}, {"id": 3680758, "type": "buy", "price": "0.2679", "left": "0.01", "min_apply": null, "alias": "ahmadnabilmaulana", "created": "2026-12-04T18:35:57.173Z", "isInstant": false}, {"id": 3679867, "type": "buy", "price": "0.2679", "left": "250", "min_apply": null, "alias": "pokemon12305", "created": "2026-11-29T16:37:54.456Z", "isInstant": false}, {"id": 3679507, "type": "buy", "price": "0.2423", "left": "250", "min_apply": "250", "alias": "marcel", "created": "2026-11-21T03:06:58.360Z", "isInstant": false}, {"id": 3681159, "type": "buy", "price": "0.02", "left": "0.001", "min_apply": null, "alias": "vega71", "created": "2026-12-06T06:30:00.309Z", "isInstant": false}, {"id": 3680980, "type": "buy", "price": "0.01", "left": "0.1", "min_apply": null, "alias": "chanhdayhue", "created": "2026-12-05T13:33:58.384Z", "isInstant": false}, {"id": 3681107, "type": "buy", "price": "0.001", "left": "10", "min_apply": null, "alias": "cryptobug", "created": "2026-12-05T22:03:05.076Z", "isInstant": false}, {"id": 3681213, "type": "buy", "price": "0.001", "left": "0.0001", "min_apply": null, "alias": "sneba0", "created": "2026-12-07T19:15:10.106Z", "isInstant": false}, {"id": 3681212, "type": "buy", "price": "0.001", "left": "5", "min_apply": null, "alias": "sneba0", "created": "2026-12-07T19:14:46.968Z", "isInstant": false}], "fee_note": "Network fee flat 0,01 ZANO per transaksi ionic swap (dibakar). Tidak ada fee Trade yang ditemukan di sumber publik (docs/API/UI Trade, 8 Des 2026).", "execution_note": "Quote indikatif. Eksekusi butuh maker apply juga; tidak ada jaminan fill. Offer bisa berubah atau hilang sebelum kamu apply."};
+function walk(offers, amount) {
+  var remaining = amount, legs = [], skipped = [];
+  for (var i = 0; i < offers.length; i++) {
+    if (remaining <= 0) break;
+    var o = offers[i];
+    var take = Math.min(parseFloat(o.left), remaining);
+    if (o.min_apply !== null && take < parseFloat(o.min_apply)) {
+      skipped.push({id: o.id, price: o.price, left: o.left,
+                    min_apply: o.min_apply, would_take: take});
+      continue;
+    }
+    legs.push({id: o.id, price: o.price, take: take, alias: o.alias,
+               instant: o.isInstant, created: o.created});
+    remaining -= take;
+  }
+  return {legs: legs, skipped: skipped, unfilled: remaining};
+}
+function fmt(n) { return Number(n).toFixed(6); }
+function ageHours(created, nowMs) {
+  return (nowMs - Date.parse(created)) / 3600000;
+}
+function ageLabel(h) {
+  if (h >= 168) return 'sangat basi';
+  if (h >= 24) return 'basi';
+  return 'segar';
+}
+function simulate() {
+  var amount = parseFloat(document.getElementById('amount').value);
+  var side = document.getElementById('side').value;
+  var out = document.getElementById('result');
+  if (!(amount > 0)) { out.textContent = 'Jumlah harus lebih dari 0.'; return; }
+  var offers = (side === 'buy' ? BOOK.asks : BOOK.bids).slice();
+  var res = walk(offers, amount);
+  var total = 0;
+  res.legs.forEach(function (l) { total += parseFloat(l.price) * l.take; });
+  var filled = amount - res.unfilled;
+  var eff = filled > 0 ? total / filled : null;
+  var best = offers.length ? parseFloat(offers[0].price) : null;
+  var depth = 0;
+  offers.forEach(function (o) { depth += parseFloat(o.left); });
+  var nowMs = Date.now();
+  var lines = [];
+  lines.push((side === 'buy' ? 'BELI ' : 'JUAL ') + amount + ' ' + BOOK.first
+    + ' di pair ' + BOOK.pair_id + ' (' + BOOK.pair_name + ')');
+  if (res.legs.length === 0) {
+    lines.push('TIDAK BISA DISIMULASIKAN: tidak ada offer di sisi ini '
+      + 'atau semua offer terhalang min_per_apply_amount.');
+  } else {
+    res.legs.forEach(function (l) {
+      lines.push('#' + l.id + ' ' + fmt(l.take) + ' ' + BOOK.first + ' @ '
+        + l.price + ' (' + ageLabel(ageHours(l.created, nowMs)) + ', '
+        + (l.instant ? 'instant' : 'manual') + ') oleh ' + l.alias);
+    });
+    res.skipped.forEach(function (s) {
+      lines.push('DILEWATI #' + s.id + ' @ ' + s.price
+        + ': take ' + fmt(s.would_take) + ' di bawah min_per_apply_amount '
+        + s.min_apply);
+    });
+    lines.push('Total ' + (side === 'buy' ? 'biaya' : 'diterima') + ': '
+      + fmt(total) + ' ' + BOOK.second + ' | harga efektif: '
+      + (eff === null ? '-' : fmt(eff)) + ' ' + BOOK.second + '/' + BOOK.first);
+    lines.push('Terisi: ' + fmt(filled) + ' dari ' + amount
+      + ' (tidak terisi: ' + fmt(res.unfilled) + ') | depth share: '
+      + (depth > 0 ? (amount / depth * 100).toFixed(2) : '0.00') + '%');
+    if (best !== null && eff !== null) {
+      lines.push('Price impact vs ' + (side === 'buy' ? 'best ask' : 'best bid')
+        + ' ' + best + ': ' + ((eff / best - 1) * 100).toFixed(2) + '%');
+    }
+    if (res.legs.every(function (l) { return !l.instant; })) {
+      lines.push('PERINGATAN: tidak ada counterparty instant di buku ini.');
+    }
+  }
+  lines.push('Fee: 0.010000 ZANO. ' + BOOK.fee_note);
+  lines.push(BOOK.execution_note);
+  out.textContent = lines.join('\n');
+}
+
+</script>
+</body>
+</html>
